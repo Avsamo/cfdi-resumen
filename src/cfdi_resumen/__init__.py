@@ -22,9 +22,9 @@ def procesar_carpeta(carpeta,nombre_archivo_salida):
 
         if "Nombre_emisor" in dict_archivo.keys(): #aqui va la suma de todas las facturas por emisor, subtotal, iva y total de todas esas facturas
             emisor = dict_archivo["Nombre_emisor"]
-            subtotal = dict_archivo["SubTotal"]
-            iva = dict_archivo["TotalImpuestosTrasladados"]
-            total = dict_archivo["Total"]
+            subtotal = float(dict_archivo["SubTotal"])
+            iva = float(dict_archivo["TotalImpuestosTrasladados"])
+            total = float(dict_archivo["Total"])
             if emisor in emisores_totales.keys():
                 emisores_totales[emisor]["SubTotal"] += subtotal
                 emisores_totales[emisor]["TotalImpuestosTrasladados"] += iva
@@ -46,7 +46,7 @@ def procesar_carpeta(carpeta,nombre_archivo_salida):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--ruta", default=Path("datos"),type=Path)
-    parser.add_argument("--salida", default=Path("salidas/resumen.xlsx"), type=Path)
+    parser.add_argument("--salida")
     args = parser.parse_args()
     ruta_carpeta = ""
     if args.ruta:
